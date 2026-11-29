@@ -12,6 +12,16 @@
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Keep the gallery visible under the returning media without overlaying the article. */
+:root:active-view-transition-type(close-work)::view-transition-old(root) {
+  display: none;
+  animation: none;
+}
+
+:root:active-view-transition-type(close-work)::view-transition-new(root) {
+  animation: none;
+}
+
 ::view-transition-group(.work-preview-frame) {
   border-radius: calc(var(--radius-sm) + 6px);
   background: var(--muted);
@@ -92,16 +102,12 @@
   }
 }
 
-:root:is(:active-view-transition-type(open-work), :active-view-transition-type(close-work)) .work-details {
+:root:active-view-transition-type(open-work) .work-details {
   view-transition-name: work-details;
 }
 
 ::view-transition-new(work-details) {
   animation: work-details-reveal 200ms ease-out both;
-}
-
-::view-transition-old(work-details) {
-  animation: work-details-reveal 120ms ease-in reverse both;
 }
 
 @keyframes work-details-reveal {
@@ -121,7 +127,6 @@
   ::view-transition-group(.work-preview),
   ::view-transition-old(.work-media),
   ::view-transition-new(.work-media),
-  ::view-transition-old(work-details),
   ::view-transition-new(work-details),
   :root:is(:active-view-transition-type(open-work), :active-view-transition-type(close-work))::view-transition-group(root),
   :root:is(:active-view-transition-type(open-work), :active-view-transition-type(close-work))::view-transition-old(root),
