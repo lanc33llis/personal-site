@@ -61,7 +61,7 @@ export function WorkMedia({
 
   if (project.video?.layout === "screen") {
     return (
-      <ViewTransition {...transition}>
+      <ViewTransition {...transition} share="work-media work-panel">
         <div className={workMediaFrameClass}>
           <WorkVideo
             aria-label={project.video.label}
@@ -73,6 +73,7 @@ export function WorkMedia({
             }}
             controls={hero}
             loop={!hero}
+            deferDuringTransition
             width={project.image.width}
             height={project.image.height}
             className="block h-auto w-full rounded-sm"
@@ -116,7 +117,7 @@ export function WorkMedia({
   }
 
   return (
-    <ViewTransition {...transition}>
+    <ViewTransition {...transition} share="work-media work-panel">
       <div className={panelClassName}>
         <Image
           src={project.image}

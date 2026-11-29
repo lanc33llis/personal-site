@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 export function HomeHero({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // The hero must have its final height before the gallery is captured.
     const setScreenHeight = () => {
       hero.current?.style.setProperty("--phone-screen-height", `${window.screen.height}px`);
     };
