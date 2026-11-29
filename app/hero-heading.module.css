@@ -9,6 +9,10 @@
     animation: focus 1.5s ease-out backwards, settle var(--settle-duration) ease-out backwards;
   }
 
+  .background {
+    animation: focus 1.5s ease-out backwards;
+  }
+
   .contact:focus-visible {
     opacity: 1 !important;
     filter: none !important;

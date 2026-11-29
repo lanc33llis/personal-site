@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { WaterBackground } from "@/components/water-background";
 import { assetUrl } from "@/lib/cdn-assets.mjs";
+import headingStyles from "../hero-heading.module.css";
 
-export function HeroWater() {
+export function HeroWater({ revealDelay }: { revealDelay: number }) {
   const panel = useRef<HTMLDivElement>(null);
-  const [headingReady, setHeadingReady] = useState(false);
   const [motionEnabled, setMotionEnabled] = useState(false);
   const [inView, setInView] = useState(false);
   const [texture, setTexture] = useState<HTMLImageElement | null>(null);
@@ -40,36 +40,22 @@ export function HeroWater() {
   }, []);
 
   useEffect(() => {
-    const heading = panel.current?.closest("section")?.querySelector("h1");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let active = true;
+    const syncPlayback = () => setMotionEnabled(!motion.matches);
 
-    async function syncPlayback() {
-      setMotionEnabled(!motion.matches);
-      if (motion.matches) {
-        setHeadingReady(false);
-        return;
-      }
-      const animations = heading?.getAnimations({ subtree: true }) ?? [];
-      await Promise.allSettled(animations.map((animation) => animation.finished));
-      if (active && !motion.matches) setHeadingReady(true);
-    }
-
-    void syncPlayback();
+    syncPlayback();
     motion.addEventListener("change", syncPlayback);
-    return () => {
-      active = false;
-      motion.removeEventListener("change", syncPlayback);
-    };
+    return () => motion.removeEventListener("change", syncPlayback);
   }, []);
 
   return (
     <div
       ref={panel}
-      className="absolute inset-0 bg-white"
+      className={`${headingStyles.background} absolute inset-0 bg-white`}
+      style={{ animationDelay: `${revealDelay}s` }}
     >
       {motionEnabled && inView && texture && (
-        <WaterBackground revealImmediately revealReady={headingReady} texture={texture} />
+        <WaterBackground revealImmediately texture={texture} />
       )}
     </div>
   );

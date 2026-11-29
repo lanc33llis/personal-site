@@ -4,7 +4,6 @@ import { socialMetadata } from "@/lib/social-metadata";
 import type { Viewport } from "next";
 import { Libertinus_Serif_Display } from "next/font/google";
 import { HeroWater } from "./_components/hero-water";
-import { HomeHero } from "./_components/home-hero";
 import Footer from "./_components/footer";
 import Gallery from "./_components/gallery";
 import CopyEmailButton from "./_components/copy-email-button";
@@ -47,6 +46,7 @@ const words = headline.split(" ");
 const staggerSeconds = 0.12;
 const wordDelay = stagger(staggerSeconds, { ease: [0.25, 0.1, 0.25, 1] });
 const contactDelay = wordDelay(words.length - 1, words.length) + staggerSeconds;
+const backgroundDelay = contactDelay + staggerSeconds;
 
 export default function Home() {
   return (
@@ -56,7 +56,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
       />
       <main id="top" className="min-h-screen">
-        <HomeHero>
+        <section className="flex min-h-svh flex-col lg:h-dvh">
           <div className="grid flex-1 grid-rows-[1fr_1fr] max-sm:grid-rows-[minmax(50svh,auto)_1fr] lg:grid-cols-2 lg:grid-rows-1">
             <div className="flex flex-col justify-center gap-3 px-5 pt-2.5 max-lg:items-center max-lg:text-center max-sm:pb-2.5 sm:px-8 sm:pt-8 lg:px-12 lg:py-0">
               <p className="font-sans text-lg leading-6 text-foreground">
@@ -84,11 +84,11 @@ export default function Home() {
                 </CopyEmailButton>
               </div>
             </div>
-            <div className="relative overflow-hidden border-t sm:max-lg:rounded-br-3xl lg:border-t-0">
-              <HeroWater />
+            <div className="relative overflow-hidden sm:max-lg:rounded-br-3xl sm:max-lg:border-t">
+              <HeroWater revealDelay={backgroundDelay} />
             </div>
           </div>
-        </HomeHero>
+        </section>
 
         <section id="selected-work" tabIndex={-1} className="mt-2 mb-12 sm:mt-6 sm:mb-16 lg:mt-10">
           <Gallery />
