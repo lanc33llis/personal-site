@@ -4,6 +4,7 @@ import { socialMetadata } from "@/lib/social-metadata";
 import type { Viewport } from "next";
 import { Libertinus_Serif_Display } from "next/font/google";
 import { HeroWater } from "./_components/hero-water";
+import { HomeHero } from "./_components/home-hero";
 import Footer from "./_components/footer";
 import Gallery from "./_components/gallery";
 import CopyEmailButton from "./_components/copy-email-button";
@@ -56,7 +57,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
       />
       <main id="top" className="min-h-screen">
-        <section className="flex min-h-svh flex-col lg:h-dvh">
+        <HomeHero>
           <div className="grid flex-1 grid-rows-[1fr_1fr] max-sm:grid-rows-[minmax(50svh,auto)_1fr] lg:grid-cols-2 lg:grid-rows-1">
             <div className="flex flex-col justify-center gap-3 px-5 pt-2.5 max-lg:items-center max-lg:text-center max-sm:pb-2.5 sm:px-8 sm:pt-8 lg:px-12 lg:py-0">
               <p className="font-sans text-lg leading-6 text-foreground">
@@ -88,7 +89,7 @@ export default function Home() {
               <HeroWater revealDelay={backgroundDelay} />
             </div>
           </div>
-        </section>
+        </HomeHero>
 
         <section id="selected-work" tabIndex={-1} className="mt-2 mb-12 sm:mt-6 sm:mb-16 lg:mt-10">
           <Gallery />
